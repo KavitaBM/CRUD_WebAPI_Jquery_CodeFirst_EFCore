@@ -1,0 +1,30 @@
+﻿<html>
+    <body>
+        <h1>WEB API-POST</h1>
+        <form>
+            Emp Id:<input type="text" id="txt1"/><br/>
+            Emp Name:<input type="text" id="txt2"/><br/>
+            City:<input type="text" id="txt3"/><br/>
+            Address:<input type="text" id="txt4"/><br/>
+            <input type="submit" id="btn" value="Insert"/>
+            <div id="div1"></div>
+        </form>
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script>
+            $("#btn").click(fun1);
+            function fun1(event){
+                event.preventDefault();
+                var mydata={"id":$("#txt1").val(), "name":$("#txt2").val(), "city":$("#txt3").val(), "address":$("#txt4").val()};
+                $.ajax({url:"/api/Emp", type:"Post", data:mydata, success:fun2, error:fun3});
+            }
+            function fun2(response)
+            {
+                $("#div1").html(response);
+            }
+            function fun3(xhr)
+            {
+                alert(xhr.responseText);
+            }
+        </script>
+    </body>
+</html>

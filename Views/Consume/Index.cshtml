@@ -1,0 +1,28 @@
+﻿<html>
+    <body>
+        <form>
+            Search: <input type="text" id="txt" placeholder="Search"/>
+            <input type="submit" id="btn" value="Search"/>
+            <table id="tbl" border="1"></table>
+        </form>
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script>
+            $("#btn").click(fun1);
+            function fun1(event)
+            {
+                event.preventDefault();
+                $.ajax({url:"/api/Emp?str="+$("#txt").val(), type:"Get", success:fun2, error:fun3});
+            }
+            function fun2(response){
+                $("#tbl").html("<tr><th>EmpId</th><th>EmpName</th><th>EmpCity</th><th>EmpAddress</th></tr>");
+                for(var i=0; i<response.length; i++)
+                {
+                    $("#tbl").append("<tr><td>"+response[i].id+"</td><td>"+response[i].name+"</td><td>"+response[i].city+"</td><td>"+response[i].address+"</td></tr>");
+                }
+            }
+            function fun3(xhr){
+                alert(xhr.responseText);
+            }
+        </script>
+    </body>
+</html>
